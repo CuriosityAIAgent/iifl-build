@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#070B16">
+<title>IIFL Global — The Build</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme:dark;
+    --ink:#070B16;
+    --ink-2:#0B1120;
+    --surface:#111A2E;
+    --surface-2:#16213A;
+    --line:rgba(255,255,255,0.09);
+    --line-strong:rgba(255,255,255,0.16);
+    --gold:#CBA13B;
+    --gold-2:#E8D48A;
+    --tech:#46CDAE;
+    --tech-2:#7DE9D1;
+    --people:#6BA4FF;
+    --text:#F2F5FB;
+    --muted:#9AA6BE;
+    --faint:#62708C;
+    --shadow:0 30px 80px -40px rgba(0,0,0,0.9);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;background-color:#070B16!important;color-scheme:dark}
+  body{
+    font-family:'Inter',sans-serif;
+    background-color:#070B16;
+    color:var(--text);
+    overflow:hidden;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.6;
+  }
+  .mono{font-family:'JetBrains Mono',monospace}
+  .serif{font-family:'Fraunces',serif}
+
+  /* ---------- DECK FRAME ---------- */
+  .deck{position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden;background-color:#070B16}
+  .slide{
+    position:absolute;inset:0;
+    display:flex;flex-direction:column;
+    padding:clamp(2rem,5.5vh,4rem) clamp(1.6rem,7vw,7rem);
+    opacity:0;visibility:hidden;
+    transform:translateY(14px) scale(0.995);
+    transition:opacity .6s ease,transform .6s ease,visibility .6s;
+    overflow-y:auto;
+    background-color:#070B16!important;
+    background-image:
+      radial-gradient(120% 90% at 12% 0%, rgba(203,161,59,0.10), transparent 55%),
+      radial-gradient(100% 80% at 92% 100%, rgba(70,205,174,0.08), transparent 55%);
+  }
+  .slide.active{opacity:1;visibility:visible;transform:none;z-index:2}
+  .slide::-webkit-scrollbar{width:0}
+
+  /* ---------- SLIDE CHROME ---------- */
+  .wordmark{
+    font-family:'Fraunces',serif;font-weight:600;font-size:1rem;letter-spacing:.3px;
+    color:var(--text);position:absolute;top:clamp(1.4rem,3.4vh,2.1rem);left:clamp(1.6rem,7vw,7rem);
+  }
+  .wordmark b{color:var(--gold);font-weight:600}
+  .kicker{
+    font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:500;
+    letter-spacing:.32em;text-transform:uppercase;color:var(--gold);
+    display:flex;align-items:center;gap:.7rem;margin-bottom:1.4rem;
+  }
+  .kicker::before{content:'';width:26px;height:1px;background:var(--gold);opacity:.7}
+
+  .slide-body{flex:1;display:flex;flex-direction:column;justify-content:center;
+    max-width:1180px;width:100%;margin:0 auto;padding-top:3.4rem}
+
+  h1.title{
+    font-family:'Fraunces',serif;font-weight:500;
+    font-size:clamp(2rem,4.6vw,3.5rem);line-height:1.04;letter-spacing:-0.5px;
+  }
+  h2.title{
+    font-family:'Fraunces',serif;font-weight:500;
+    font-size:clamp(1.7rem,3.7vw,2.9rem);line-height:1.06;letter-spacing:-0.4px;margin-bottom:.4rem;
+  }
+  .lead{font-size:clamp(1rem,1.35vw,1.18rem);color:var(--muted);max-width:60ch;margin-top:1.1rem}
+  .lead strong{color:var(--text);font-weight:600}
+  em.gold{font-style:normal;color:var(--gold-2)}
+  em.tech{font-style:normal;color:var(--tech-2)}
+  em.ppl{font-style:normal;color:var(--people)}
+
+  /* ---------- COVER ---------- */
+  .cover{justify-content:center;align-items:flex-start}
+  .cover .brand{font-family:'Fraunces',serif;font-weight:600;
+    font-size:clamp(3.2rem,9vw,6.4rem);line-height:.94;letter-spacing:-1.5px}
+  .cover .brand .g{color:var(--gold)}
+  .cover .tag{margin-top:1.2rem;font-size:clamp(1.1rem,2.4vw,1.7rem);font-weight:600;letter-spacing:.2px}
+  .cover .tag .hw{color:var(--tech-2)}
+  .cover .tag .sa{color:var(--people)}
+  .cover .headline{font-family:'Fraunces',serif;font-weight:500;
+    font-size:clamp(1.5rem,3.2vw,2.5rem);line-height:1.12;margin-top:2.2rem;max-width:20ch;letter-spacing:-0.4px}
+  .cover .sub{color:var(--muted);margin-top:1.3rem;max-width:54ch;font-size:1.05rem}
+  .cover .sig{margin-top:2.6rem;display:flex;gap:1.4rem;align-items:center;flex-wrap:wrap;
+    font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--faint);letter-spacing:.05em}
+  .cover .sig b{color:var(--muted);font-weight:500}
+  .cover .sig .dot{width:5px;height:5px;border-radius:50%;background:var(--gold);display:inline-block}
+
+  /* ---------- STAT GRID ---------- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
+    border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:2rem 0 1.8rem}
+  .stat{background:var(--ink-2);padding:1.6rem 1.4rem}
+  .stat .n{font-family:'JetBrains Mono',monospace;font-weight:600;
+    font-size:clamp(1.6rem,3vw,2.3rem);color:var(--gold-2);letter-spacing:-1px}
+  .stat .l{font-size:.86rem;color:var(--text);margin-top:.5rem;font-weight:500}
+  .stat .s{font-size:.74rem;color:var(--faint);margin-top:.25rem}
+
+  /* ---------- DUAL CARDS ---------- */
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:2rem}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;
+    padding:1.7rem 1.6rem;position:relative;overflow:hidden}
+  .card .edge{position:absolute;top:0;left:0;width:100%;height:3px}
+  .card.gold .edge{background:linear-gradient(90deg,var(--gold),var(--gold-2))}
+  .card.tech .edge{background:linear-gradient(90deg,var(--tech),var(--tech-2))}
+  .card .ch{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.22em;
+    text-transform:uppercase;margin-bottom:.4rem}
+  .card.gold .ch{color:var(--gold)}
+  .card.tech .ch{color:var(--tech)}
+  .card h3{font-family:'Fraunces',serif;font-weight:500;font-size:1.45rem;margin-bottom:1rem;letter-spacing:-0.3px}
+  .card ul{list-style:none;display:flex;flex-direction:column;gap:.65rem}
+  .card li{font-size:.95rem;color:var(--muted);padding-left:1.3rem;position:relative}
+  .card li::before{content:'';position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%}
+  .card.gold li::before{background:var(--gold)}
+  .card.tech li::before{background:var(--tech)}
+  .card li b{color:var(--text);font-weight:600}
+  .footnote{margin-top:1.6rem;font-size:.96rem;color:var(--muted);border-left:2px solid var(--gold);
+    padding-left:1rem;max-width:74ch}
+  .footnote b{color:var(--text)}
+
+  /* ---------- CAPABILITY TILES ---------- */
+  .tri{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;margin-top:2rem}
+  .cap{background:var(--surface);border:1px solid var(--line);border-radius:16px;
+    padding:1.6rem 1.5rem;position:relative;overflow:hidden}
+  .cap-edge{position:absolute;top:0;left:0;width:100%;height:3px;
+    background:linear-gradient(90deg,var(--gold),var(--tech))}
+  .cap h3{font-family:'Fraunces',serif;font-weight:500;font-size:1.2rem;
+    margin-bottom:.7rem;letter-spacing:-0.3px;color:var(--text)}
+  .cap p{font-size:.9rem;color:var(--muted);line-height:1.55}
+  .cap p b{color:var(--text);font-weight:600}
+
+  /* ---------- FLYWHEEL ---------- */
+  .fly-wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center;margin-top:1rem}
+  .flywheel{position:relative;width:100%;max-width:480px;aspect-ratio:1;margin:0 auto}
+  .flywheel svg{position:absolute;inset:0;width:100%;height:100%}
+  .ring-spin{transform-origin:300px 300px;animation:spin 26s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .hub{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:34%;aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle at 50% 35%,rgba(203,161,59,0.18),rgba(11,17,32,0.95));
+    border:1px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .hub .ht{font-family:'Fraunces',serif;font-weight:600;font-size:.95rem;color:var(--gold-2);line-height:1.1}
+  .hub .hs{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--faint);letter-spacing:.1em;margin-top:.3rem;text-transform:uppercase}
+  .node{position:absolute;transform:translate(-50%,-50%);width:30%;text-align:center}
+  .node .nn{font-family:'JetBrains Mono',monospace;font-size:.66rem;color:var(--tech);letter-spacing:.1em}
+  .node .nl{font-size:.78rem;color:var(--text);font-weight:500;line-height:1.2;margin-top:.15rem}
+  .node .dotwrap{width:13px;height:13px;border-radius:50%;background:var(--ink);
+    border:2px solid var(--tech);margin:0 auto .35rem;position:relative}
+  .node .dotwrap::after{content:'';position:absolute;inset:2px;border-radius:50%;background:var(--tech);
+    animation:pulse 4.8s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}
+  .node:nth-child(1) .dotwrap::after{animation-delay:0s}
+  .node:nth-child(2) .dotwrap::after{animation-delay:.8s}
+  .node:nth-child(3) .dotwrap::after{animation-delay:1.6s}
+  .node:nth-child(4) .dotwrap::after{animation-delay:2.4s}
+  .node:nth-child(5) .dotwrap::after{animation-delay:3.2s}
+  .node:nth-child(6) .dotwrap::after{animation-delay:4s}
+
+  /* ---------- PIPELINE ---------- */
+  .pipe{display:flex;flex-direction:column;gap:.7rem;margin-top:1.8rem}
+  .step{display:flex;align-items:center;gap:1.1rem;background:var(--surface);
+    border:1px solid var(--line);border-radius:12px;padding:.95rem 1.2rem;transition:border-color .3s}
+  .step:hover{border-color:var(--tech)}
+  .step .sn{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--tech);min-width:28px}
+  .step .st{font-weight:600;font-size:.98rem}
+  .step .sd{color:var(--faint);font-size:.86rem;margin-left:auto;text-align:right}
+  .pipe-grid{display:grid;grid-template-columns:1.3fr .9fr;gap:2rem;align-items:start;margin-top:1.4rem}
+  .cockpit{background:linear-gradient(160deg,var(--surface-2),var(--surface));
+    border:1px solid var(--line-strong);border-radius:16px;padding:1.6rem}
+  .cockpit .ch{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--tech);margin-bottom:.7rem}
+  .cockpit h3{font-family:'Fraunces',serif;font-weight:500;font-size:1.3rem;margin-bottom:.8rem}
+  .cockpit p{font-size:.92rem;color:var(--muted)}
+  .cockpit .built{margin-top:1.2rem;display:inline-block;font-family:'JetBrains Mono',monospace;
+    font-size:.74rem;letter-spacing:.12em;color:var(--gold-2);border:1px solid var(--gold);
+    border-radius:50px;padding:.4rem .9rem}
+
+  /* ---------- THREE SEGMENTS ---------- */
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;margin-top:2rem}
+  .seg{background:var(--surface);border:1px solid var(--line);border-radius:16px;
+    padding:1.6rem 1.4rem;display:flex;flex-direction:column;position:relative;overflow:hidden}
+  .seg .num{font-family:'JetBrains Mono',monospace;font-size:.74rem;letter-spacing:.16em;color:var(--faint)}
+  .seg h3{font-family:'Fraunces',serif;font-weight:600;font-size:1.3rem;margin:.5rem 0 .8rem;letter-spacing:-0.3px}
+  .seg.s1 h3{color:var(--gold-2)} .seg.s2 h3{color:var(--tech-2)} .seg.s3 h3{color:var(--people)}
+  .seg p{font-size:.9rem;color:var(--muted);flex:1}
+  .seg p b{color:var(--text);font-weight:600}
+  .seg .econ{margin-top:1.2rem;padding-top:.9rem;border-top:1px solid var(--line);
+    font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--faint);letter-spacing:.04em}
+
+  /* ---------- INVESTMENT ENGINE ---------- */
+  .eng{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:2rem}
+  .horizons{display:flex;flex-direction:column;gap:.8rem}
+  .hz{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.3rem;
+    display:flex;align-items:baseline;gap:1rem}
+  .hz .hzt{font-weight:600;font-size:1rem;min-width:92px}
+  .hz.l1 .hzt{color:var(--people)} .hz.l2 .hzt{color:var(--gold-2)} .hz.l3 .hzt{color:var(--tech-2)}
+  .hz .hzd{font-size:.86rem;color:var(--muted)}
+  .hz .hzy{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:.74rem;color:var(--faint)}
+  .alt{background:linear-gradient(160deg,rgba(203,161,59,0.10),var(--surface));
+    border:1px solid var(--gold);border-radius:16px;padding:1.7rem 1.6rem;display:flex;flex-direction:column}
+  .alt .ch{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--gold);margin-bottom:.5rem}
+  .alt h3{font-family:'Fraunces',serif;font-weight:500;font-size:1.5rem;margin-bottom:.6rem;letter-spacing:-0.3px}
+  .alt p{font-size:.92rem;color:var(--muted);margin-bottom:1rem}
+  .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:auto}
+  .chip{font-size:.78rem;color:var(--text);background:rgba(255,255,255,0.05);
+    border:1px solid var(--line);border-radius:50px;padding:.32rem .8rem}
+
+  /* ---------- TEAM ---------- */
+  .org{display:flex;flex-direction:column;align-items:center;gap:1rem;margin-top:1.6rem}
+  .org-apex{background:linear-gradient(160deg,var(--surface-2),var(--surface));
+    border:1px solid var(--gold);border-radius:14px;padding:1.1rem 2rem;text-align:center;max-width:420px}
+  .org-apex .r{font-family:'Fraunces',serif;font-weight:600;font-size:1.2rem;color:var(--gold-2)}
+  .org-apex .d{font-size:.82rem;color:var(--muted);margin-top:.2rem}
+  .org-tier{display:grid;gap:1rem;width:100%}
+  .tier-2{grid-template-columns:1fr 1fr;max-width:560px;margin:0 auto}
+  .tier-3{grid-template-columns:repeat(3,1fr);max-width:780px;margin:0 auto}
+  .role{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.95rem 1.1rem;text-align:center}
+  .role .rr{font-weight:600;font-size:.96rem}
+  .role.tech .rr{color:var(--tech-2)}
+  .role .rd{font-size:.78rem;color:var(--faint);margin-top:.25rem;line-height:1.35}
+  .org-pod{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--muted);
+    border:1px dashed var(--line-strong);border-radius:10px;padding:.7rem 1.2rem;letter-spacing:.04em}
+  .org-pod b{color:var(--tech)}
+
+  /* ---------- IP / VALUE ---------- */
+  .value{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:2rem}
+  .vlayer{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.7rem 1.6rem;position:relative}
+  .vlayer .vn{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.18em;
+    text-transform:uppercase;margin-bottom:.7rem}
+  .vlayer.a .vn{color:var(--gold)} .vlayer.b .vn{color:var(--tech)}
+  .vlayer h3{font-family:'Fraunces',serif;font-weight:500;font-size:1.4rem;margin-bottom:.7rem;letter-spacing:-0.3px}
+  .vlayer p{font-size:.93rem;color:var(--muted)}
+  .vlayer p b{color:var(--text)}
+  .vlayer .mult{margin-top:1.1rem;font-family:'JetBrains Mono',monospace;font-size:.82rem}
+  .vlayer.a .mult{color:var(--gold-2)} .vlayer.b .mult{color:var(--tech-2)}
+
+  /* ---------- CLOSE ---------- */
+  .close-body{justify-content:center}
+  .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
+    border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:2rem 0}
+  .pillar{background:var(--ink-2);padding:1.4rem 1.2rem;text-align:center}
+  .pillar .pn{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:1.3rem;color:var(--gold-2)}
+  .pillar .pl{font-size:.8rem;color:var(--muted);margin-top:.4rem}
+  .closing{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(1.2rem,2.3vw,1.7rem);
+    line-height:1.35;max-width:30ch;color:var(--text);letter-spacing:-0.2px}
+  .closing em{font-style:normal;color:var(--gold-2)}
+  .signoff{margin-top:1.8rem;font-family:'Fraunces',serif;font-size:1.3rem;color:var(--muted)}
+
+  /* ---------- NAV ---------- */
+  .nav-bar{position:absolute;left:0;right:0;bottom:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:1rem clamp(1.6rem,7vw,7rem);pointer-events:none}
+  .counter{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--faint);letter-spacing:.1em;pointer-events:auto}
+  .counter b{color:var(--gold)}
+  .dots{display:flex;gap:.55rem;pointer-events:auto}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--line-strong);border:none;cursor:pointer;
+    padding:0;transition:all .3s}
+  .dot:hover{background:var(--muted)}
+  .dot.on{background:var(--gold);width:22px;border-radius:4px}
+  .dot:focus-visible{outline:2px solid var(--tech);outline-offset:3px}
+  .arrows{display:flex;gap:.5rem;pointer-events:auto}
+  .arrows button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line-strong);
+    background:rgba(255,255,255,0.03);color:var(--text);cursor:pointer;font-size:1.1rem;
+    display:flex;align-items:center;justify-content:center;transition:all .25s}
+  .arrows button:hover{border-color:var(--gold);color:var(--gold)}
+  .arrows button:disabled{opacity:.3;cursor:default}
+  .arrows button:focus-visible{outline:2px solid var(--tech);outline-offset:2px}
+
+  .progress{position:absolute;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--tech));
+    z-index:60;transition:width .5s ease}
+
+  .hint{position:absolute;bottom:5rem;left:clamp(1.6rem,7vw,7rem);
+    font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--faint);letter-spacing:.1em}
+  .hint span{color:var(--gold)}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:880px){
+    .stats,.pillars{grid-template-columns:1fr 1fr}
+    .two-col,.tri,.three,.eng,.value,.fly-wrap,.pipe-grid{grid-template-columns:1fr}
+    .tier-3{grid-template-columns:1fr 1fr}
+    .flywheel{max-width:340px}
+    .node .nl{font-size:.68rem}
+    .slide-body{padding-top:2.4rem}
+    .step .sd{display:none}
+  }
+  @media(max-width:520px){
+    .stats,.pillars,.tier-2,.tier-3{grid-template-columns:1fr}
+    .dots{display:none}
+    .cover .brand{font-size:3rem}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:opacity .2s ease!important}
+    .slide{transform:none!important}
+  }
+</style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+  <div class="progress" id="progress"></div>
+
+  <!-- 1 · COVER -->
+  <section class="slide cover active">
+    <div class="slide-body cover" style="padding-top:0">
+      <div class="brand">IIFL <span class="g">Global</span></div>
+      <div class="tag"><span class="hw">Hyper Wealth.</span> <span class="sa">Super Advisors.</span></div>
+      <div class="headline">Let's build the best AI-first wealth business in Asia.</div>
+      <div class="sub">My thinking on the investment office at its centre — and the role I'd hold in building it.</div>
+      <div class="sig">
+        <span><b>Haresh</b> · Co-Founder &amp; CIO — AI &amp; Investments</span>
+        <span class="dot"></span>
+        <span>Prepared for Ram</span>
+        <span class="dot"></span>
+        <span>June 2026</span>
+      </div>
+    </div>
+    <div class="hint">Press <span>→</span> or click to advance</div>
+  </section>
+
+  <!-- 2 · THE CIO OFFICE -->
+  <section class="slide">
+    <div class="slide-body">
+      <div class="kicker">The CIO Office</div>
+      <h2 class="title">One office for the investments<br>and the AI.</h2>
+      <p class="lead">Most firms split this — a CIO who forms the house view, and a technology team that adds AI afterwards. The view ends up in a research note that twenty advisors read twenty ways, and the AI becomes a veneer. Built AI-first, the two are the same problem: the investment logic and the machine that scales it have to be designed together. <strong>That is the office I want to build — and why I'd hold both.</strong></p>
+      <div class="tri">
+        <div class="cap"><div class="cap-edge"></div>
+          <h3>The house view, instantiated</h3>
+          <p>One investment view, propagated into every portfolio and every client conversation — personalised to each holding. <b>Not a note that twenty advisors interpret twenty ways.</b></p>
+        </div>
+        <div class="cap"><div class="cap-edge"></div>
+          <h3>Alternatives, made routine</h3>
+          <p>Private markets hold the long-term edge; their operational weight is why they stay rare. When the platform carries sourcing through reporting, <b>alternatives become a default allocation</b> — not a privilege of the largest accounts.</p>
+        </div>
+        <div class="cap"><div class="cap-edge"></div>
+          <h3>Open architecture, enforced</h3>
+          <p>The conflict in private banking is the proprietary shelf. When the system weighs the whole universe, <b>best-in-class stops being a claim</b> and becomes what the machine returns.</p>
+        </div>
+      </div>
+      <p class="footnote">Not a CIO who hands the technology to someone else — <b>one person accountable for both the view and the system that delivers it.</b></p>
+    </div>
+  </section>
+
+  <!-- 4 · FLYWHEEL -->
+  <section class="slide">
+    <div class="slide-body">
+      <div class="kicker">The Engine of Compounding</div>
+      <div class="fly-wrap">
+        <div class="flywheel">
+          <svg viewBox="0 0 600 600" aria-hidden="true">
+            <circle cx="300" cy="300" r="210" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="1.5"/>
+            <g class="ring-spin">
+              <circle cx="300" cy="300" r="210" fill="none" stroke="url(#fg)" stroke-width="2"
+                stroke-linecap="round" stroke-dasharray="60 1260"/>
+            </g>
+            <defs>
+              <linearGradient id="fg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#CBA13B"/><stop offset="1" stop-color="#46CDAE"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="hub"><div class="ht">One Platform</div><div class="hs">the engine</div></div>
+          <div class="node" style="top:15%;left:50%"><div class="dotwrap"></div><div class="nn">01</div><div class="nl">AI does the heavy lifting</div></div>
+          <div class="node" style="top:32.5%;left:80.3%"><div class="dotwrap"></div><div class="nn">02</div><div class="nl">Advisors amplified</div></div>
+          <div class="node" style="top:67.5%;left:80.3%"><div class="dotwrap"></div><div class="nn">03</div><div class="nl">Best talent joins</div></div>
+          <div class="node" style="top:85%;left:50%"><div class="dotwrap"></div><div class="nn">04</div><div class="nl">Clients served at scale</div></div>
+          <div class="node" style="top:67.5%;left:19.7%"><div class="dotwrap"></div><div class="nn">05</div><div class="nl">AUM &amp; data compound</div></div>
+          <div class="node" style="top:32.5%;left:19.7%"><div class="dotwrap"></div><div class="nn">06</div><div class="nl">Platform learns · IP deepens</div></div>
+        </div>
+        <div>
+          <h2 class="title">A platform that<br>compounds.</h2>
+          <p class="lead">Every turn makes the next one cheaper. The platform removes the grunt work, so advisors do their best work. The best advisors come — because the drudgery is gone. Clients are served at a depth the industry cannot match. And the AUM, data and IP we generate make the platform smarter still.</p>
+          <p class="footnote"><b>This is the flywheel</b> between the investment office and the technology — each makes the other stronger.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · ONE PLATFORM -->
+  <section class="slide">
+    <div class="slide-body">
+      <div class="kicker">One Platform · End-to-End</div>
+      <h2 class="title">From onboarding to outcome,<br>one system.</h2>
+      <div class="pipe-grid">
+        <div class="pipe">
+          <div class="step"><span class="sn">01</span><span class="st">Onboarding &amp; client profiling</span><span class="sd">goals, risk, full balance sheet</span></div>
+          <div class="step"><span class="sn">02</span><span class="st">KYC / AML</span><span class="sd">automated, audit-ready</span></div>
+          <div class="step"><span class="sn">03</span><span class="st">Research &amp; house view</span><span class="sd">the CIO view, encoded once</span></div>
+          <div class="step"><span class="sn">04</span><span class="st">Goal-based portfolio construction</span><span class="sd">per goal · 100+ sub-asset classes</span></div>
+          <div class="step"><span class="sn">05</span><span class="st">Super Advisor delivery</span><span class="sd">one view, ten thousand contexts</span></div>
+          <div class="step"><span class="sn">06</span><span class="st">Always-on client intelligence</span><span class="sd">total wealth, not just our AUM</span></div>
+        </div>
+        <div class="cockpit">
+          <div class="ch">The Advisor's Cockpit</div>
+          <h3>Where productivity is made</h3>
+          <p>Meeting capture &amp; prep, auto-populated CRM, personalised client briefs, and next-best-action — the tooling that turns one advisor into a Super Advisor. Built in-house so the workflow, the data, and the intelligence are ours.</p>
+          <span class="built">Built, not bought</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · THREE OPPORTUNITY SETS -->
+  <section class="slide">
+    <div class="slide-body">
+      <div class="kicker">Three Opportunity Sets · One Engine</div>
+      <h2 class="title">One platform. Three ways to win.</h2>
+      <div class="three">
+        <div class="seg s1"><div class="num">01 · ULTRA NETWORK</div>
+          <h3>Principals as Fund Builders</h3>
+          <p>UHNW &amp; family offices. Where principals launch <b>their own funds</b> and co-invest alongside us — the connective tissue between capital, deals and bespoke structures. The highest-trust, highest-touch tier.</p>
+          <div class="econ">Bespoke · highest yield · relationship-led</div>
+        </div>
+        <div class="seg s2"><div class="num">02 · THE CORE</div>
+          <h3>The Super Advisor Business</h3>
+          <p>EAM &amp; private wealth. The <b>Super Advisor</b> model — 100+ clients per advisor, without compromise. Dubai-based advisors transitioning onto a platform that makes each of them exceptional.</p>
+          <div class="econ">Recurring fee base · scalable advice</div>
+        </div>
+        <div class="seg s3"><div class="num">03 · MASS AFFLUENT</div>
+          <h3>The India Bridge</h3>
+          <p>India outbound via <b>LRS</b> into pre-packaged offshore solutions. Volume economics — <b>100,000 clients × $100k is a $10B opportunity.</b> Platform-led, low-touch, built for scale.</p>
+          <div class="econ">Scale · platform-led · volume play</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · INVESTMENT ENGINE -->
+  <section class="slide">
+    <div class="slide-body">
+      <div class="kicker">The Investment Engine</div>
+      <h2 class="title">Built for client outcomes —<br>not relative-return anxiety.</h2>
+      <div class="eng">
+        <div class="horizons">
+          <div class="hz l1"><span class="hzt">Liquidity</span><span class="hzd">Preservation, near-term needs</span><span class="hzy">0–3 yrs</span></div>
+          <div class="hz l2"><span class="hzt">Lifestyle</span><span class="hzd">Income, major purchases</span><span class="hzy">3–10 yrs</span></div>
+          <div class="hz l3"><span class="hzt">Growth</span><span class="hzd">Wealth, legacy, philanthropy</span><span class="hzy">10+ yrs</span></div>
+          <p class="footnote" style="margin-top:1.2rem">Goal-based allocation across <b>100+ sub-asset classes</b>, validated with <b>10,000+ Monte Carlo simulations</b> per goal — and a <b>customised benchmark</b> per objective, not a generic index.</p>
+        </div>
+        <div class="alt">
+          <div class="ch">Where Value Is Unlocked</div>
+          <h3>Alternatives, at the core</h3>
+          <p>The long-term edge sits in private markets. 30–40% alternatives in core portfolios — endowment-style — sourced through open architecture with no proprietary bias.</p>
+          <div class="chips">
+            <span class="chip">Private Equity</span><span class="chip">Private Credit</span>
+            <span class="chip">Real Assets</span><span class="chip">Hedge Strategies</span>
+            <span class="chip">Co-Investment</span><span class="chip">Secondaries</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · THE TEAM -->
+  <section class="slide">
+    <div class="slide-body">
+      <div class="kicker">The Team</div>
+      <h2 class="title">A small team. Exceptional density.</h2>
+      <p class="lead">One founding mind at the centre, a senior bench that each owns an asset class end-to-end, and a pod in India that builds. Lean, flat, and amplified by the platform.</p>
+      <div class="org">
+        <div class="org-apex"><div class="r">Co-Founder &amp; CIO — AI &amp; Investments</div><div class="d">The founding brain of the engine · equity fund structures · AI orchestration · the build</div></div>
+        <div class="org-tier tier-3">
+          <div class="role"><div class="rr">Equity</div><div class="rd">Research, views &amp; structures — end-to-end, not just fund selection</div></div>
+          <div class="role"><div class="rr">Fixed Income</div><div class="rd">Rates, credit &amp; income — owned end-to-end</div></div>
+          <div class="role"><div class="rr">Alternatives</div><div class="rd">Private markets sourcing, diligence &amp; structures</div></div>
+        </div>
+        <div class="org-pod">+ <b>Build pod in India</b> — engineers maintaining &amp; extending the platform</div>
+      </div>
+      <p class="footnote">No Head of AI. No Head of Technology. <b>The CIO office is the AI-and-investment brain</b> — and each analyst runs the whole thing for their asset class. The platform is the recruiter: remove the drudgery, and the best people want to be here.</p>
+    </div>
+  </section>
+
+  <!-- 9 · THE ASSET -->
+  <section class="slide">
+    <div class="slide-body">
+      <div class="kicker">The Asset We Build</div>
+      <h2 class="title">We're not just building AUM.<br>We're building an asset.</h2>
+      <div class="value">
+        <div class="vlayer a">
+          <div class="vn">Layer One</div>
+          <h3>The Wealth Franchise</h3>
+          <p>A durable, recurring business: <b>AUM × blended yield (~1%)</b>. Open architecture, client-first, compounding on trust. This is the cash engine.</p>
+          <div class="mult">Valued on AUM &amp; recurring fees</div>
+        </div>
+        <div class="vlayer b">
+          <div class="vn">Layer Two</div>
+          <h3>The Platform &amp; IP</h3>
+          <p>The data architecture, the AI orchestration, the Super Advisor system. <b>Owned in-house</b>, this is enterprise value that trades at a <b>technology multiple</b> — and can be spun out at a far larger valuation in time.</p>
+          <div class="mult">Valued as proprietary IP</div>
+        </div>
+      </div>
+      <p class="footnote">This is why the foundation matters. We are building <b>intellectual capital</b> — and that is what turns a business into an institution.</p>
+    </div>
+  </section>
+
+  <!-- 10 · CLOSE -->
+  <section class="slide">
+    <div class="slide-body close-body">
+      <div class="kicker">The Ambition</div>
+      <h1 class="title">The most trusted wealth business in Asia.</h1>
+      <div class="pillars">
+        <div class="pillar"><div class="pn">$10B+</div><div class="pl">AUM, built for scale</div></div>
+        <div class="pillar"><div class="pn">AI-native</div><div class="pl">Technology as the edge</div></div>
+        <div class="pillar"><div class="pn">Open</div><div class="pl">No bias. No conflict.</div></div>
+        <div class="pillar"><div class="pn">Enduring</div><div class="pl">Multi-generational</div></div>
+      </div>
+      <p class="closing">The industry is shifting. The technology is ready. The talent is here. Let's build <em>the institution we always wished existed</em> — and build it correctly, from day one.</p>
+      <div class="signoff">— Haresh</div>
+    </div>
+  </section>
+
+  <div class="nav-bar">
+    <div class="counter"><b id="cur">01</b> / <span id="tot">09</span></div>
+    <div class="dots" id="dots"></div>
+    <div class="arrows">
+      <button id="prev" aria-label="Previous slide">‹</button>
+      <button id="next" aria-label="Next slide">›</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const dotsWrap = document.getElementById('dots');
+  const prevBtn = document.getElementById('prev');
+  const nextBtn = document.getElementById('next');
+  const curEl = document.getElementById('cur');
+  const progress = document.getElementById('progress');
+  document.getElementById('tot').textContent = String(slides.length).padStart(2, '0');
+  let i = 0;
+
+  slides.forEach((_, idx) => {
+    const d = document.createElement('button');
+    d.className = 'dot' + (idx === 0 ? ' on' : '');
+    d.setAttribute('aria-label', 'Go to slide ' + (idx + 1));
+    d.addEventListener('click', () => go(idx));
+    dotsWrap.appendChild(d);
+  });
+  const dots = Array.from(dotsWrap.children);
+
+  function go(n){
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, idx) => s.classList.toggle('active', idx === i));
+    dots.forEach((d, idx) => d.classList.toggle('on', idx === i));
+    curEl.textContent = String(i + 1).padStart(2, '0');
+    progress.style.width = ((i + 1) / slides.length * 100) + '%';
+    prevBtn.disabled = i === 0;
+    nextBtn.disabled = i === slides.length - 1;
+  }
+
+  prevBtn.addEventListener('click', () => go(i - 1));
+  nextBtn.addEventListener('click', () => go(i + 1));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown'){ e.preventDefault(); go(i + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); go(i - 1); }
+    if (e.key === 'Home'){ go(0); }
+    if (e.key === 'End'){ go(slides.length - 1); }
+  });
+
+  // click-to-advance on the slide body (ignore interactive elements)
+  document.getElementById('deck').addEventListener('click', (e) => {
+    if (e.target.closest('button, a')) return;
+    const x = e.clientX / window.innerWidth;
+    if (x < 0.18) go(i - 1); else go(i + 1);
+  });
+
+  // touch swipe
+  let tx = 0;
+  document.addEventListener('touchstart', e => tx = e.changedTouches[0].clientX, {passive:true});
+  document.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - tx;
+    if (Math.abs(dx) > 50) go(dx < 0 ? i + 1 : i - 1);
+  }, {passive:true});
+
+  progress.style.width = (1 / slides.length * 100) + '%';
+  prevBtn.disabled = true;
+</script>
+</body>
+</html>
